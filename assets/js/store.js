@@ -8,6 +8,7 @@ window.Store = (function () {
       name: '',
       examDate: '2027-04-17',
       dailyMinutes: 120,
+      major: 'ligong',
       subjects: ['math', 'eng', 'comp', 'zhengzhi'],
       weak: { math: 'weak', eng: 'mid', comp: 'mid', zhengzhi: 'mid', major: 'good' },
       targetSchool: '',
@@ -84,6 +85,40 @@ window.Store = (function () {
     state.profile = merge(state.profile, patch);
     if (!state.profile.startedAt) state.profile.startedAt = todayKey();
     save();
+  }
+
+  /* ---------- 专业类别 ---------- */
+  function majors() { return window.DATA_MAJORS ? window.DATA_MAJORS.MAJORS : []; }
+  function major() {
+    const id = state.profile.major || 'ligong';
+    return window.DATA_MAJORS ? window.DATA_MAJORS.majorOf(id) : null;
+  }
+  /* 切换招考类别：公共课保留，专业基础课随之替换 */
+  function setMajor(id) {
+    if (!window.DATA_MAJORS) return;
+    const m = window.DATA_MAJORS.majorOf(id);
+    const old = major();
+    const subs = state.profile.subjects.slice();
+    // 移除所有专业基础课（除本科衔接用的 major 课外课）
+    const courseIds = window.DATA_MAJORS.allMajorCourses().concat(['math']);
+    courseIds.forEach(function (cid) {
+      if (!subs.includes(cid)) return;
+      if (cid === m.courseId) return;
+      if (cid === 'major') return;      // 本科衔接课保留
+      const i = subs.indexOf(cid);
+      if (i >= 0) subs.splice(i, 1);
+    });
+    if (!subs.includes(m.courseId)) subs.unshift(m.courseId);
+    // 保证公共课在列
+    window.DATA_MAJORS.COMMON.forEach(function (cid) {
+      if (!subs.includes(cid)) subs.push(cid);
+    });
+    const weak = Object.assign({}, state.profile.weak);
+    if (!weak[m.courseId]) weak[m.courseId] = 'mid';
+    state.profile = merge(state.profile, { major: m.id, subjects: subs, weak: weak });
+    if (!state.profile.startedAt) state.profile.startedAt = todayKey();
+    save();
+    return m;
   }
 
   /* ---------- subject helpers ---------- */

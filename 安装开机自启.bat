@@ -1,5 +1,5 @@
 @echo off
-title 安装开机自启 · 赣学随安风铃
+title 安装开机自启 · 随风学
 cd /d "%~dp0"
 
 echo.
@@ -15,7 +15,7 @@ echo   随时可卸载：运行 卸载开机自启.bat
 echo.
 
 set "STARTUP=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup"
-set "NAME=赣学随安风铃.vbs"
+set "NAME=随风学.vbs"
 
 if not exist "%STARTUP%" (
   echo   [错误] 找不到启动文件夹：

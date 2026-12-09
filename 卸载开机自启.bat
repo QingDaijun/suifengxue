@@ -1,8 +1,8 @@
 @echo off
-title 卸载开机自启 · 赣学随安风铃
+title 卸载开机自启 · 随风学
 cd /d "%~dp0"
 
-set "TARGET=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\赣学随安风铃.vbs"
+set "TARGET=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\随风学.vbs"
 
 echo.
 echo   正在移除开机自启...

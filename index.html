@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="江西专升本 · 软件技术专业每日学习助手">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23bf4b3a'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%23fdfbf6' stroke-opacity='.45'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fdfbf6' font-family='serif'%3E%E9%A3%8E%3C/text%3E%3C/svg%3E">
+<title>随风学 · 江西专升本学习助手</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<!-- 入场：品牌三字逐字浮现，朱印盖落，随后整层退场 -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-name"><span>随</span><span>风</span><span>学</span></div>
+    <div class="intro-seal">风</div>
+    <div class="intro-sub">江西专升本 · 软件技术</div>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">风</div>
+      <div class="brand-text">
+        <div class="brand-name">随风学</div>
+        <div class="brand-sub">江西专升本 · 软件技术</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <a class="nav-item" href="#/today" data-route="today"><span class="nav-ico" data-ico="today"></span><span>今日学习</span></a>
+      <a class="nav-item" href="#/plan" data-route="plan"><span class="nav-ico" data-ico="plan"></span><span>学习计划</span></a>
+      <a class="nav-item" href="#/study" data-route="study"><span class="nav-ico" data-ico="study"></span><span>学习资料库</span></a>
+      <a class="nav-item" href="#/video" data-route="video"><span class="nav-ico" data-ico="video"></span><span>视频课程</span></a>
+      <a class="nav-item" href="#/practice" data-route="practice"><span class="nav-ico" data-ico="practice"></span><span>刷题错题</span></a>
+      <a class="nav-item" href="#/guides" data-route="guides"><span class="nav-ico" data-ico="guides"></span><span>攻略院校</span></a>
+      <a class="nav-item" href="#/score" data-route="score"><span class="nav-ico" data-ico="score"></span><span>分数线</span></a>
+      <a class="nav-item" href="#/stats" data-route="stats"><span class="nav-ico" data-ico="stats"></span><span>学习统计</span></a>
+      <a class="nav-item" href="#/me" data-route="me"><span class="nav-ico" data-ico="me"></span><span>个人中心</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="countdown-mini" id="countdownMini"></div>
+      <button class="theme-toggle" id="themeToggle" type="button">切换深色 / 浅色</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">今日学习</h1>
+        <p class="page-sub" id="pageSub">正在准备你的学习计划</p>
+      </div>
+      <div class="topbar-right">
+        <div class="streak-pill" id="streakPill"></div>
+      </div>
+    </header>
+    <div class="view-wrap" id="view"></div>
+    <footer class="site-footer">
+      <p>本站所有政策、分数线与院校数据均以<b>江西省教育考试院</b>及各院校官网当年公告为准。AI 生成内容仅供参考，请以官方文件为准。</p>
+    </footer>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <a class="tab-item" href="#/today" data-route="today"><span class="tab-ico" data-ico="today"></span><span>今日</span></a>
+    <a class="tab-item" href="#/plan" data-route="plan"><span class="tab-ico" data-ico="plan"></span><span>计划</span></a>
+    <a class="tab-item" href="#/study" data-route="study"><span class="tab-ico" data-ico="study"></span><span>资料</span></a>
+    <a class="tab-item" href="#/video" data-route="video"><span class="tab-ico" data-ico="video"></span><span>视频课</span></a>
+    <a class="tab-item" href="#/practice" data-route="practice"><span class="tab-ico" data-ico="practice"></span><span>刷题</span></a>
+    <a class="tab-item" href="#/guides" data-route="guides"><span class="tab-ico" data-ico="guides"></span><span>攻略</span></a>
+    <a class="tab-item" href="#/score" data-route="score"><span class="tab-ico" data-ico="score"></span><span>分数线</span></a>
+    <a class="tab-item" href="#/me" data-route="me"><span class="tab-ico" data-ico="me"></span><span>我的</span></a>
+  </nav>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" id="modalCard">
+    <div class="modal-head">
+      <h3 id="modalTitle">标题</h3>
+      <button class="icon-btn" type="button" data-close-modal aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- 后端未启动时的全站横幅 -->
+<div class="svc-banner" id="svcBanner" hidden>
+  <div class="svc-banner-in">
+    <button class="svc-banner-x" type="button" data-action="ai-banner-close" title="关闭提示">✕</button>
+    <span class="svc-banner-dot"></span>
+    <div class="svc-banner-text">
+      <b>随安风铃 AI 服务未启动</b>
+      <span>双击桌面上的「启动随风学.bat」（或项目里的「启动随安风铃.bat」），保持黑窗口开着即可。站点的其他功能现在都能正常用。</span>
+    </div>
+    <button class="btn btn-sm svc-banner-btn" type="button" data-action="ai-recheck">重新检测</button>
+  </div>
+</div>
+
+<button class="ai-fab" id="aiFab" type="button" title="随安风铃 AI（按住可拖动）">
+  <span class="ai-fab-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c-3.8 0-6.4 2.6-6.4 6.4v3.4l-1.8 2.7h16.4l-1.8-2.7V10c0-3.8-2.6-6.4-6.4-6.4z"/><path d="M9.9 18.4a2.1 2.1 0 0 0 4.2 0"/></svg></span>
+  <span class="ai-fab-text">随安风铃</span>
+  <span class="ai-fab-grip" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head" id="aiPanelHead" title="按住标题栏可拖动窗口，双击复位">
+    <div class="ai-head-left">
+      <span class="ai-head-grip" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="ai-avatar">铃</div>
+      <div>
+        <div class="ai-head-name">随安风铃</div>
+        <div class="ai-status" id="aiStatus">未配置模型</div>
+      </div>
+    </div>
+    <div class="ai-head-actions">
+      <button class="icon-btn" type="button" data-action="ai-open-facts" title="记忆库"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4h11.6v16.2l-5.8-3.4-5.8 3.4V4z"/><path d="M9.2 8.4h5.6M9.2 12h3.6"/></svg></button>
+      <button class="icon-btn" type="button" data-action="ai-clear" title="清空当前对话"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 8.8A8 8 0 1 0 20 12.2"/><path d="M20 4.6v4.2h-4.2"/></svg></button>
+      <button class="icon-btn" type="button" data-action="ai-settings" title="设置"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="1.9"/><circle cx="9" cy="12" r="1.9"/><circle cx="17" cy="17" r="1.9"/></svg></button>
+      <button class="icon-btn" type="button" data-action="ai-close" title="收起"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="ai-messages" id="aiMessages"></div>
+  <div class="ai-input-bar">
+    <textarea id="aiInput" rows="1" placeholder="问随安风铃…（Enter 发送，Shift+Enter 换行）"></textarea>
+    <button class="ai-send" type="button" data-action="ai-send" title="发送"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6.2 11.8L12 6l5.8 5.8"/></svg></button>
+  </div>
+</div>
+
+<div class="modal-root" id="aiModalRoot" hidden>
+  <div class="modal-backdrop" data-close-ai-modal></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="aiModalTitle">随安风铃</h3>
+      <button class="icon-btn" type="button" data-close-ai-modal aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="aiModalBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/data-exam.js"></script>
+<script src="assets/js/scores.js"></script>
+<script src="assets/js/videos.js"></script>
+<script src="assets/js/byok.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/views.js"></script>
+<script src="assets/js/score-view.js"></script>
+<script src="assets/js/video-view.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

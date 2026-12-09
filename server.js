@@ -936,7 +936,7 @@ async function handleAPI(req, res, pathname) {
           ? (data.output[0].content || []).map(function (c) { return c.text || ''; }).join('')
           : '') || '';
       const m = String(text).match(/\{[\s\S]*\}/);
-      if (!m) { sendJSON(res, 502, { error: '模型没有返回可解析的题目' }); return; }
+      if (!m) { sendJSON(res, 502, { error: '模型没有返回可解析的题目', debug: String(text).slice(0, 300) }); return; }
       let obj;
       try { obj = JSON.parse(m[0]); } catch (e) { sendJSON(res, 502, { error: '题目 JSON 解析失败' }); return; }
       const opts = Array.isArray(obj.options) ? obj.options.map(function (o) { return String(o); }) : [];

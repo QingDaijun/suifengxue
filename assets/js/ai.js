@@ -90,9 +90,23 @@ window.AI = (function () {
     }
 
     ctx += '\n【考试结构（官方）】\n';
-    ctx += '总分 450 分 = 公共基础课（政治+英语+信息技术合卷 300 分，每门约 100）+ 专业基础及技能知识课（高等数学及其应用 150 分）\n';
-    ctx += '理工类省控线：2026 年 214 分，2025 年 223，2024 年 212，2023 年 235，2022 年 195\n';
-    ctx += '同分排序：总成绩 → 专业基础课（高数）→ 政治 → 英语 → 信息技术\n';
+    const courseName = mj ? mj.courseName : '高等数学及其应用';
+    ctx += '总分 450 分 = 公共基础课（政治+英语+信息技术合卷 300 分，每门约 100）+ 专业基础及技能知识课（' + courseName + ' 150 分）\n';
+    // 省控线按用户所选类别给出
+    if (window.SCORES) {
+      const catId = mj ? mj.id : 'gongli';
+      const line = SCORES.lineOf(2026, catId);
+      const catName = SCORES.catName(catId);
+      if (line) {
+        ctx += catName + '省控线：2026 年 ' + line.score + ' 分';
+        const tr = SCORES.trend ? SCORES.trend(catId) : [];
+        tr.slice(0, 4).forEach(function (l) { ctx += '，' + l.year + ' ' + l.score; });
+        ctx += '\n';
+      } else {
+        ctx += catName + '省控线：请以江西省教育考试院当年公告为准（站内暂无该类别数据）\n';
+      }
+    }
+    ctx += '同分排序：总成绩 → 专业基础课（' + (mj ? mj.courseName : '高等数学') + '）→ 政治 → 英语 → 信息技术\n';
 
     ctx += '\n【长期记忆（AI 已记住的事）】\n' + factsText + '\n';
 

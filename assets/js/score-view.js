@@ -16,7 +16,7 @@ window.ScoreView = (function () {
   let tab = 'line';
 
   function currentCat() {
-    if (!catTouched && window.S && S.major && S.major()) return S.major().id;
+    if (!catTouched && S && S.major && S.major()) return S.major().id;
     return cat;
   }
 

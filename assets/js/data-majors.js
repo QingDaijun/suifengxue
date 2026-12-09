@@ -11,7 +11,7 @@ window.DATA_MAJORS = (function () {
   /* ---------- 9 大招考类别 ---------- */
   const MAJORS = [
     {
-      id: 'ligong', name: '理工类', courseId: 'math', courseName: '高等数学及其应用',
+      id: 'gongli', name: '理工类', courseId: 'math', courseName: '高等数学及其应用',
       desc: '理学 / 工学 / 电子信息 / 土木建筑 / 计算机类等',
       tip: '计算机应用技术、数字媒体技术等专科通常走这一类'
     },
@@ -21,7 +21,7 @@ window.DATA_MAJORS = (function () {
       tip: '大数据与会计可报经济学门类专业时选这一类'
     },
     {
-      id: 'fazheng', name: '法学类', courseId: 'law', courseName: '法律基础与法律实务',
+      id: 'faxue', name: '法学类', courseId: 'law', courseName: '法律基础与法律实务',
       desc: '法学 / 公安与司法大类等',
       tip: '注意与理工类在目录中可能重叠，按报考院校章程确认'
     },

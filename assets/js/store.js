@@ -8,7 +8,7 @@ window.Store = (function () {
       name: '',
       examDate: '2027-04-17',
       dailyMinutes: 120,
-      major: 'ligong',
+      major: 'gongli',
       subjects: ['math', 'eng', 'comp', 'zhengzhi'],
       weak: { math: 'weak', eng: 'mid', comp: 'mid', zhengzhi: 'mid', major: 'good' },
       targetSchool: '',

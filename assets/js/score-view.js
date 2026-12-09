@@ -10,7 +10,7 @@ window.ScoreView = (function () {
       .replace(/"/g, '&quot;');
   }
 
-  let cat = 'gongli';
+  let cat = (window.S && S.major && S.major()) ? S.major().id : 'gongli';
   let tab = 'line';
 
   /* ================= 省控线 ================= */

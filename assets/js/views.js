@@ -258,7 +258,8 @@ window.Views = (function () {
     }
 
     const chapOptions = [];
-    const sids = studyFilter.subject === 'all' ? D.SUBJECTS.map(function (s) { return s.id; }) : [studyFilter.subject];
+    // 选「全部」时只列当前专业相关的章节，避免一次铺出几十个标签
+    const sids = studyFilter.subject === 'all' ? mineIds : [studyFilter.subject];
     sids.forEach(function (sid) {
       S.chapters(sid).forEach(function (c) { chapOptions.push({ id: c.id, name: c.name, subject: sid }); });
     });

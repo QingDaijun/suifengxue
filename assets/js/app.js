@@ -47,6 +47,10 @@
 
   function updateChrome() {
     const left = S.daysLeft();
+    // 侧边栏副标题跟随当前招考类别
+    const mj = S.major();
+    const sub = document.querySelector('.brand-sub');
+    if (sub && mj) sub.textContent = '江西专升本 · ' + mj.name;
     const cd = document.getElementById('countdownMini');
     if (cd) {
       cd.innerHTML = '距离考试<b>' + (left == null ? '未设置' : (left < 0 ? '已结束' : left + ' 天')) + '</b>' +

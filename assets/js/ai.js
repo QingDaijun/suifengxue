@@ -1116,6 +1116,71 @@ window.AI = (function () {
     }
   }
 
+  /* ---------- AI 出题：按知识点现场生成选择题 ---------- */
+  const QUIZ_SYS = '你是江西省普通高校专升本考试的命题老师，出题严格贴合考纲与真题难度。只输出 JSON，不要任何多余文字。';
+
+  function quizPrompt(subjectName, chapterName, point) {
+    return [
+      '请出一道【' + subjectName + '】的单项选择题，所属章节：' + chapterName,
+      point ? ('本章考点：' + point) : '',
+      '要求：题干准确、无歧义，四个选项长度接近且只有一个正确答案。',
+      '严格输出如下 JSON（answer 为正确选项下标，从 0 开始）：',
+      '{"stem":"题干","options":["选项A","选项B","选项C","选项D"],"answer":0,"explain":"解析，说明为什么选它、为什么不选其他"}'
+    ].filter(Boolean).join('\n');
+  }
+
+  function parseQuizJSON(text) {
+    const m = String(text || '').match(/\{[\s\S]*\}/);
+    if (!m) return null;
+    let obj;
+    try { obj = JSON.parse(m[0]); } catch (e) { return null; }
+    const options = Array.isArray(obj.options) ? obj.options.map(function (o) { return String(o); }) : [];
+    if (!obj.stem || options.length < 2) return null;
+    let ans = parseInt(obj.answer, 10);
+    if (isNaN(ans) || ans < 0 || ans >= options.length) ans = 0;
+    return { stem: String(obj.stem), options: options, answer: ans, explain: String(obj.explain || '') };
+  }
+
+  async function generateQuestion(subjectId, chapterId) {
+    const subj = D.SUBJECTS.find(function (s) { return s.id === subjectId; });
+    const chap = (D.CHAPTERS[subjectId] || []).find(function (c) { return c.id === chapterId; });
+    const subjectName = subj ? subj.name : '';
+    const chapterName = chap ? chap.name : (chapterId || '');
+    const point = chap ? (chap.point || '') : '';
+    const prompt = quizPrompt(subjectName, chapterName, point);
+
+    let text = '';
+    if (byokActive()) {
+      const cfg = window.BYOK.get();
+      text = await window.BYOK.chat(cfg, QUIZ_SYS, prompt, null);
+    } else {
+      const resp = await fetch(API_BASE + '/api/quiz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Client-Id': clientId() },
+        body: JSON.stringify({
+          subject: subjectId, chapter: chapterId,
+          subjectName: subjectName, chapterName: chapterName, point: point,
+          clientId: clientId()
+        })
+      });
+      const data = await resp.json().catch(function () { return {}; });
+      if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
+      const q = data.question || {};
+      return {
+        id: q.id || ('ai-' + Date.now()),
+        subject: subjectId, chapter: chapterId,
+        stem: q.stem, options: q.options, answer: q.answer, explain: q.explain, ai: true
+      };
+    }
+    const parsed = parseQuizJSON(text);
+    if (!parsed) throw new Error('模型没有返回可解析的题目');
+    return {
+      id: 'ai-' + Date.now(),
+      subject: subjectId, chapter: chapterId,
+      stem: parsed.stem, options: parsed.options, answer: parsed.answer, explain: parsed.explain, ai: true
+    };
+  }
+
   function toast(msg) {
     if (window.Views && window.Views.toast) window.Views.toast(msg);
   }
@@ -1269,6 +1334,7 @@ window.AI = (function () {
     close: close,
     send: send,
     onAction: onAction,
+    generateQuestion: generateQuestion,
     refreshFacts: loadFacts,
     buildSystemPrompt: buildSystemPrompt
   };

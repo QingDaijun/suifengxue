@@ -361,7 +361,10 @@ window.Views = (function () {
           esc(c.name) + '（' + n + '）</button>';
       });
       html += '</div>';
-      html += '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" data-action="practice-start-chapter">开始练习</button></div>';
+      html += '<div class="btn-row" style="margin-top:16px">' +
+        '<button class="btn btn-primary" data-action="practice-start-chapter">开始练习</button>' +
+        '<button class="btn" data-action="practice-ai-gen">AI 出题（无限题）</button></div>';
+      html += '<div class="list-desc" style="margin-top:10px">题库是固定的「精选题」；想要无限题，用 AI 出题按本章考点现场生成。</div>';
       html += '</div>';
     }
 

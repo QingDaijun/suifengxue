@@ -925,26 +925,29 @@ async function handleAPI(req, res, pathname) {
     ].filter(Boolean).join('\n');
 
     try {
-      const resp = await callUpstream(config, [
-        { role: 'system', content: sys },
-        { role: 'user', content: user }
-      ], { stream: false, temperature: 0.4, maxTokens: 800 });
-      const data = await resp.json();
-      const text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
-        (data.output_text || '') ||
-        (Array.isArray(data.output) && data.output.length
-          ? (data.output[0].content || []).map(function (c) { return c.text || ''; }).join('')
-          : '') || '';
-      const m = String(text).match(/\{[\s\S]*\}/);
-      if (!m) { sendJSON(res, 502, { error: '模型没有返回可解析的题目' }); return; }
-      let obj;
-      try { obj = JSON.parse(m[0]); } catch (e) { sendJSON(res, 502, { error: '题目 JSON 解析失败' }); return; }
-      const opts = Array.isArray(obj.options) ? obj.options.map(function (o) { return String(o); }) : [];
-      if (!obj.stem || opts.length < 2) { sendJSON(res, 502, { error: '题目内容不完整' }); return; }
-      let ans = parseInt(obj.answer, 10);
-      if (isNaN(ans) || ans < 0 || ans >= opts.length) ans = 0;
-      sendJSON(res, 200, {
-        question: {
+      let question = null;
+      let lastErr = '';
+      // 最多尝试 2 次：推理模型偶尔不按 JSON 输出，重试一次更稳
+      for (let attempt = 0; attempt < 2 && !question; attempt++) {
+        const resp = await callUpstream(config, [
+          { role: 'system', content: sys },
+          { role: 'user', content: attempt === 0 ? user : (user + '\n\n注意：只输出一个 JSON 对象，不要输出思考过程或任何其他文字。') }
+        ], { stream: false, temperature: 0.4, maxTokens: 800 });
+        const data = await resp.json();
+        const text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
+          (data.output_text || '') ||
+          (Array.isArray(data.output) && data.output.length
+            ? (data.output[0].content || []).map(function (c) { return c.text || ''; }).join('')
+            : '') || '';
+        const m = String(text).match(/\{[\s\S]*\}/);
+        if (!m) { lastErr = '模型没有返回可解析的题目'; continue; }
+        let obj;
+        try { obj = JSON.parse(m[0]); } catch (e) { lastErr = '题目 JSON 解析失败'; continue; }
+        const opts = Array.isArray(obj.options) ? obj.options.map(function (o) { return String(o); }) : [];
+        if (!obj.stem || opts.length < 2) { lastErr = '题目内容不完整'; continue; }
+        let ans = parseInt(obj.answer, 10);
+        if (isNaN(ans) || ans < 0 || ans >= opts.length) ans = 0;
+        question = {
           id: 'ai-' + Date.now(),
           subject: String(body.subject || ''),
           chapter: String(body.chapter || ''),
@@ -953,8 +956,10 @@ async function handleAPI(req, res, pathname) {
           answer: ans,
           explain: String(obj.explain || '').slice(0, 600),
           ai: true
-        }
-      });
+        };
+      }
+      if (!question) { sendJSON(res, 502, { error: lastErr || '出题失败' }); return; }
+      sendJSON(res, 200, { question: question });
     } catch (e) {
       sendJSON(res, 502, { error: String(e && e.message ? e.message : e).slice(0, 300) });
     }

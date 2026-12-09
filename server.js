@@ -897,6 +897,66 @@ async function handleAPI(req, res, pathname) {
     return;
   }
 
+  // ---- AI 出题（按知识点现场生成选择题） ----
+  if (pathname === '/api/quiz' && method === 'POST') {
+    const body = await readBody(req);
+    const clientId = req.headers['x-client-id'] || body.clientId || '';
+    const q = consumeQuota(clientId, clientIp(req));
+    if (!q.ok) { sendJSON(res, 429, { error: q.reason, quota: q }); return; }
+
+    const subjectName = String(body.subjectName || '').slice(0, 40);
+    const chapterName = String(body.chapterName || '').slice(0, 40);
+    const point = String(body.point || '').slice(0, 200);
+    const level = String(body.level || '').slice(0, 20);
+    if (!subjectName || !chapterName) { sendJSON(res, 400, { error: '缺少科目或章节' }); return; }
+
+    const sys = '你是江西省普通高校专升本考试的命题老师，出题严格贴合考纲与真题难度。只输出 JSON，不要任何多余文字。';
+    const user = [
+      '请出一道【' + subjectName + '】的单项选择题，所属章节：' + chapterName,
+      point ? ('本章考点：' + point) : '',
+      level ? ('难度要求：' + level) : '',
+      '要求：题干准确、无歧义，四个选项长度接近且只有一个正确答案。',
+      '严格输出如下 JSON（answer 为正确选项下标，从 0 开始）：',
+      '{"stem":"题干","options":["选项A","选项B","选项C","选项D"],"answer":0,"explain":"解析，说明为什么选它、为什么不选其他"}'
+    ].filter(Boolean).join('\n');
+
+    try {
+      const resp = await callUpstream(config, [
+        { role: 'system', content: sys },
+        { role: 'user', content: user }
+      ], { stream: false, temperature: 0.4, maxTokens: 800 });
+      const data = await resp.json();
+      const text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
+        (data.output_text || '') ||
+        (Array.isArray(data.output) && data.output.length
+          ? (data.output[0].content || []).map(function (c) { return c.text || ''; }).join('')
+          : '') || '';
+      const m = String(text).match(/\{[\s\S]*\}/);
+      if (!m) { sendJSON(res, 502, { error: '模型没有返回可解析的题目' }); return; }
+      let obj;
+      try { obj = JSON.parse(m[0]); } catch (e) { sendJSON(res, 502, { error: '题目 JSON 解析失败' }); return; }
+      const opts = Array.isArray(obj.options) ? obj.options.map(function (o) { return String(o); }) : [];
+      if (!obj.stem || opts.length < 2) { sendJSON(res, 502, { error: '题目内容不完整' }); return; }
+      let ans = parseInt(obj.answer, 10);
+      if (isNaN(ans) || ans < 0 || ans >= opts.length) ans = 0;
+      sendJSON(res, 200, {
+        question: {
+          id: 'ai-' + Date.now(),
+          subject: String(body.subject || ''),
+          chapter: String(body.chapter || ''),
+          stem: String(obj.stem).slice(0, 500),
+          options: opts.slice(0, 6),
+          answer: ans,
+          explain: String(obj.explain || '').slice(0, 600),
+          ai: true
+        }
+      });
+    } catch (e) {
+      sendJSON(res, 502, { error: String(e && e.message ? e.message : e).slice(0, 300) });
+    }
+    return;
+  }
+
   // ---- 聊天（SSE 流式） ----
   if (pathname === '/api/chat' && method === 'POST') {
     const body = await readBody(req);

@@ -294,6 +294,22 @@
         V.startPractice(V.shuffle(list), 'practice');
         break;
       }
+      case 'practice-ai-gen': {
+        if (!window.AI || !window.AI.generateQuestion) { V.toast('AI 未就绪'); break; }
+        const subj = V.quiz.subject;
+        const ch = V.quiz.chapter;
+        const btn = el;
+        if (btn) { btn.disabled = true; btn.textContent = '正在出题…'; }
+        V.toast('AI 正在按考点出题，稍等几秒…');
+        window.AI.generateQuestion(subj, ch).then(function (q) {
+          V.startAiQuestion(q);
+          V.toast('题目已生成');
+        }).catch(function (e) {
+          V.toast('出题失败：' + (e && e.message ? e.message : e));
+          render();
+        });
+        break;
+      }
       case 'practice-start-random': {
         const list = V.shuffle(window.DATA.QUESTIONS).slice(0, 20);
         V.startPractice(list, 'practice');

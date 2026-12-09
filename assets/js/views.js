@@ -183,15 +183,21 @@ window.Views = (function () {
       { name: '强化突破', from: 0.4, to: 0.72, color: 'var(--accent-2)', desc: '章节刷题 + 错题本，每周一次限时训练' },
       { name: '冲刺复盘', from: 0.72, to: 1, color: 'var(--ok)', desc: '回归错题与笔记，模拟真实考试节奏' }
     ];
+    const todayK = S.todayKey();
     stages.forEach(function (st) {
       const s = Math.floor(total * st.from);
       const e = Math.floor(total * st.to);
+      // 同时标出这段阶段的实际日期区间，改考试日期后一眼能对上
+      const dateText = '（' + S.humanDate(S.addDays(todayK, s)) + ' → ' + S.humanDate(S.addDays(todayK, e)) + '）';
       html += '<div style="margin-bottom:16px">';
-      html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:9px;height:9px;border-radius:3px;background:' + st.color + '"></span>' +
-        '<span class="list-title">' + esc(st.name) + '</span><span class="chip">' + s + '~' + e + ' 天</span></div>';
+      html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap"><span style="width:9px;height:9px;border-radius:3px;background:' + st.color + '"></span>' +
+        '<span class="list-title">' + esc(st.name) + '</span><span class="chip">' + s + '~' + e + ' 天</span>' +
+        '<span class="chip">' + esc(dateText) + '</span></div>';
       html += '<div class="list-desc">' + esc(st.desc) + '</div></div>';
     });
-    html += '<div class="source-note"><b>提示</b>：剩余 ' + total + ' 天，每日按 ' + daily + ' 分钟安排。若完成率持续低于 60%，先下调每日时长，保证「每天都完成」比「排得满」更重要。</div>';
+    html += '<div class="source-note"><b>提示</b>：剩余 ' + total + ' 天' +
+      (p.examDate ? ('，考试日 ' + esc(p.examDate)) : '') +
+      '，每日按 ' + daily + ' 分钟安排。若完成率持续低于 60%，先下调每日时长，保证「每天都完成」比「排得满」更重要。</div>';
     html += '</div>';
 
     html += '</div>';

@@ -635,8 +635,11 @@ window.Views = (function () {
 
     html += '<div class="card"><div class="card-head"><div><h3 class="card-title">我的信息</h3>' +
       '<p class="card-sub">数据保存在本机浏览器，不上传</p></div></div>';
+    const curM = S.major();
     html += '<div class="list-meta" style="margin-bottom:14px">';
     html += '<span>称呼：' + esc(p.name || '未填写') + '</span>';
+    html += '<span>招考类别：' + esc(curM ? curM.name : '未设置') + '</span>';
+    html += '<span>专业课：' + esc(curM ? curM.courseName : '未设置') + '</span>';
     html += '<span>考试日期：' + esc(p.examDate || '未设置') + '</span>';
     html += '<span>目标院校：' + esc(p.targetSchool || '未设置') + '</span>';
     html += '<span>每日时长：' + (p.dailyMinutes || 120) + ' 分钟</span>';

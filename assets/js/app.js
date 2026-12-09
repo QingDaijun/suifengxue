@@ -227,6 +227,14 @@
         render();
         break;
       }
+      case 'set-major': {
+        const m = S.setMajor(v);
+        S.regenerate();
+        V.setStudyFilter('all', 'all');
+        V.toast(m ? ('已切换到 ' + m.name + '，专业课：' + m.courseName) : '已切换专业类别');
+        render();
+        break;
+      }
       case 'set-weak':
         S.setProfile({ weak: Object.assign({}, S.profile().weak, (function () { const w = Object.assign({}, S.profile().weak); w[id] = v; return w; })()) });
         S.regenerate();

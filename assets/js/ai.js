@@ -66,9 +66,11 @@ window.AI = (function () {
     let ctx = '';
     ctx += '【学习者档案】\n';
     ctx += '称呼：' + (p.name || '同学') + '\n';
+    const mj = S.major();
+    ctx += '招考类别：' + (mj ? mj.name : '理工类') + '\n';
+    ctx += '专业基础及技能知识课（150 分）：' + (mj ? mj.courseName : '高等数学及其应用') + '\n';
     ctx += '省份：江西 · 考试：普通高校专升本\n';
-    ctx += '专科专业：软件技术\n';
-    ctx += '报考方向：理工类（计算机科学与技术 / 软件工程等）\n';
+    ctx += '报考方向参考：' + (mj ? mj.desc : '理工类') + '\n';
     ctx += '考试日期：' + (p.examDate || '未设置') + (left != null ? '（还有 ' + left + ' 天）' : '') + '\n';
     ctx += '每日可学习时长：' + (p.dailyMinutes || 120) + ' 分钟\n';
     ctx += '目标院校：' + (p.targetSchool || '未定') + '\n';

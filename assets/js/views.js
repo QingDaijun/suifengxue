@@ -157,7 +157,9 @@ window.Views = (function () {
       const on = p.subjects.indexOf(s.id) >= 0;
       html += '<button class="chip' + (on ? ' chip-accent' : '') + '" data-action="toggle-subject" data-id="' + esc(s.id) + '">' + esc(s.name) + '</button>';
     });
-    html += '</div><div class="hint">公共基础课三门（政治 / 英语 / 信息技术）+ 理工类专业基础课（高等数学）都要参加，系统按分值权重分配任务</div></div>';
+    html += '</div><div class="hint">公共基础课三门（政治 / 英语 / 信息技术）都要参加' +
+      (S.major() ? ('，' + esc(S.major().name) + '的专业基础课是「' + esc(S.major().courseName) + '」，系统按分值权重分配任务') : '，系统按分值权重分配任务') +
+      '</div></div>';
 
     html += '<div style="margin-top:16px"><div style="font-size:12.5px;color:var(--text-2);margin-bottom:8px">各科基础（越弱的科目排在越前面）</div>';
     D.SUBJECTS.forEach(function (s) {

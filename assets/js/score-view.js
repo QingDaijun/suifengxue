@@ -10,11 +10,19 @@ window.ScoreView = (function () {
       .replace(/"/g, '&quot;');
   }
 
-  let cat = (window.S && S.major && S.major()) ? S.major().id : 'gongli';
+  // 未手动切换过类别时，跟随用户在资料库/个人中心选择的招考类别
+  let catTouched = false;
+  let cat = 'gongli';
   let tab = 'line';
+
+  function currentCat() {
+    if (!catTouched && window.S && S.major && S.major()) return S.major().id;
+    return cat;
+  }
 
   /* ================= 省控线 ================= */
   function linesView() {
+    cat = currentCat();
     const cur = SC.lineOf(2026, cat);
     const tr = SC.trend(cat);
     const max = Math.max.apply(null, tr.map(function (l) { return l.score; }));
@@ -318,7 +326,7 @@ window.ScoreView = (function () {
   return {
     render: render,
     setTab: function (t) { tab = t; },
-    setCat: function (c) { cat = c; },
+    setCat: function (c) { cat = c; catTouched = true; },
     setCalc: function (k, v) { calc[k] = v; },
     getCalc: function () { return calc; }
   };

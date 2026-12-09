@@ -120,6 +120,29 @@
   }
 
   /* ---------- 事件 ---------- */
+  /* 学习计划设置项即时保存 */
+  function applyProfileInputs(showToast) {
+    const name = document.getElementById('pf-name');
+    const exam = document.getElementById('pf-exam');
+    const minutes = document.getElementById('pf-minutes');
+    const school = document.getElementById('pf-school');
+    if (!name && !exam && !minutes && !school) return;
+    const patch = {};
+    if (name) patch.name = name.value.trim();
+    if (exam && exam.value) patch.examDate = exam.value;
+    if (minutes && minutes.value) patch.dailyMinutes = Math.max(30, Math.min(720, parseInt(minutes.value, 10) || 120));
+    if (school) patch.targetSchool = school.value.trim();
+    const before = S.profile().examDate;
+    S.setProfile(patch);
+    if (patch.examDate && patch.examDate !== before) S.regenerate();
+    else S.regenerate();
+    render();
+    if (showToast) {
+      const left = S.daysLeft();
+      V.toast('已更新：剩余 ' + (left == null ? '未设置' : left + ' 天') + '，阶段路线与今日任务同步调整');
+    }
+  }
+
   function onClick(e) {
     const closeAi = e.target.closest('[data-close-ai-modal]');
     if (closeAi) {
@@ -498,8 +521,19 @@
     if (el) {
       window.ScoreView.setCalc('total', parseInt(el.value, 10) || 0);
       render();
+      return;
+    }
+    // 学习计划里的设置项：改完立即生效（阶段路线、倒计时、今日任务同步更新）
+    const id = e.target.id;
+    if (id === 'pf-exam' || id === 'pf-minutes' || id === 'pf-name' || id === 'pf-school') {
+      applyProfileInputs(true);
     }
   });
+  // 文本框失焦时也保存，避免用户改完直接切走
+  document.addEventListener('blur', function (e) {
+    const id = e.target.id;
+    if (id === 'pf-name' || id === 'pf-school') applyProfileInputs(false);
+  }, true);
     window.addEventListener('hashchange', route);
     route();
     // 跨天自动刷新任务

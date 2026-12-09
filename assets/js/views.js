@@ -218,14 +218,44 @@ window.Views = (function () {
   let studyFilter = { subject: 'all', chapter: 'all' };
 
   function study() {
+    const cur = S.major();
+    const mine = window.DATA_MAJORS ? window.DATA_MAJORS.subjectsFor(cur ? cur.id : 'ligong') : D.SUBJECTS;
+    const mineIds = mine.map(function (s) { return s.id; });
+    const others = D.SUBJECTS.filter(function (s) { return !mineIds.includes(s.id); });
+
     let html = '<div class="card"><div class="card-head"><div><h3 class="card-title">资料库</h3>' +
       '<p class="card-sub">知识点讲解 · 常见考点 · 例题 · 易错点</p></div>' +
       '<div class="seg" data-seg="study-subject">';
     html += '<button class="' + (studyFilter.subject === 'all' ? 'active' : '') + '" data-action="filter-subject" data-v="all">全部</button>';
-    D.SUBJECTS.forEach(function (s) {
+    mine.forEach(function (s) {
       html += '<button class="' + (studyFilter.subject === s.id ? 'active' : '') + '" data-action="filter-subject" data-v="' + esc(s.id) + '">' + esc(s.name) + '</button>';
     });
     html += '</div></div>';
+
+    /* 专业类别选择：切换后专业课、任务与 AI 提示词一起跟着变 */
+    html += '<div class="card"><div class="card-head"><div><h3 class="card-title">我的招考类别</h3>' +
+      '<p class="card-sub">公共课（政治 + 英语 + 信息技术）人人相同，专业基础课按类别不同' +
+      (cur ? '。当前：<b>' + esc(cur.name) + '</b> → ' + esc(cur.courseName) : '') + '</p></div></div>';
+    html += '<div class="tag-row">';
+    (S.majors() || []).forEach(function (m) {
+      const on = cur && m.id === cur.id;
+      html += '<button class="chip' + (on ? ' chip-accent' : '') + '" data-action="set-major" data-v="' + esc(m.id) + '" title="' + esc(m.desc + '｜专业课：' + m.courseName) + '">' + esc(m.name) + '</button>';
+    });
+    html += '</div>';
+    if (cur) {
+      html += '<div class="list-desc" style="margin-top:10px">' + esc(cur.tip) + '</div>';
+    }
+    html += '</div>';
+
+    /* 其他专业课资料：别的专业的同学也能用 */
+    if (others.length) {
+      html += '<div class="card"><div class="card-head"><div><h3 class="card-title">其他专业课资料</h3>' +
+        '<p class="card-sub">不确定自己属于哪类、或想提前看别的类别时点这里</p></div></div><div class="tag-row">';
+      others.forEach(function (s) {
+        html += '<button class="chip' + (studyFilter.subject === s.id ? ' chip-accent' : '') + '" data-action="filter-subject" data-v="' + esc(s.id) + '">' + esc(s.name) + '</button>';
+      });
+      html += '</div></div>';
+    }
 
     const chapOptions = [];
     const sids = studyFilter.subject === 'all' ? D.SUBJECTS.map(function (s) { return s.id; }) : [studyFilter.subject];

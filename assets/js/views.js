@@ -473,11 +473,19 @@ window.Views = (function () {
   let guideTab = 'guide';
 
   function guides() {
+    const mj = S.major();
     let html = '<div class="card"><div class="tabs" style="margin-bottom:0">';
     [['guide', '备考攻略'], ['school', '院校库'], ['flow', '报名流程']].forEach(function (t) {
       html += '<button class="' + (guideTab === t[0] ? 'active' : '') + '" data-action="guide-tab" data-v="' + t[0] + '">' + t[1] + '</button>';
     });
     html += '</div></div>';
+
+    if (mj && mj.id !== 'gongli') {
+      html += '<div class="card" style="border-left:3px solid var(--accent-2)"><div class="list-desc">' +
+        '提示：本页院校与专业数据以<b>理工类（计算机科学与技术、软件工程等）</b>为主。您当前是<b>' + esc(mj.name) + '</b>，' +
+        '专业课为「' + esc(mj.courseName) + '」；招生专业、招生计划与分数线请以江西省教育考试院和各院校当年公告为准。' +
+        '</div></div>';
+    }
 
     if (guideTab === 'guide') {
       html += '<div class="grid grid-2">';

@@ -462,6 +462,11 @@ window.Views = (function () {
     App.render();
   }
 
+  /* AI 现场出题：单题即时练习 */
+  function startAiQuestion(q) {
+    startPractice([q], 'ai');
+  }
+
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -724,7 +729,7 @@ window.Views = (function () {
   return {
     today: today, plan: plan, study: study, practice: practiceView, guides: guides,
     stats: stats, me: me,
-    openNote: noteModal, openGuide: guideModal, startPractice: startPractice,
+    openNote: noteModal, openGuide: guideModal, startPractice: startPractice, startAiQuestion: startAiQuestion,
     quiz: quiz, shuffle: shuffle, toast: toast, Modal: Modal,
     esc: esc, fmtDur: fmtDur, fmtClock: fmtClock,
     setStudyFilter: function (s, c) { studyFilter = { subject: s, chapter: c || 'all' }; },

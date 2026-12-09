@@ -383,14 +383,18 @@ function isResponsesApi(u) {
 function buildUpstreamBody(cfg, messages, opts) {
   const o = opts || {};
   const model = o.model;
-  const temperature = typeof cfg.temperature === 'number' ? cfg.temperature : 0.7;
+  const temperature = typeof o.temperature === 'number' ? o.temperature
+    : (typeof cfg.temperature === 'number' ? cfg.temperature : 0.7);
+  const stream = o.stream !== false;
+  const maxTokens = o.maxTokens || cfg.maxTokens || 2048;
 
   if (isResponsesApi(o.url)) {
     const input = messages.map(function (m) {
       return { role: m.role === 'assistant' ? 'assistant' : (m.role === 'system' ? 'system' : 'user'), content: m.content };
     });
-    const body = { model: model, input: input, stream: true };
+    const body = { model: model, input: input, stream: stream };
     if (typeof temperature === 'number') body.temperature = temperature;
+    if (!stream) body.max_output_tokens = maxTokens;
     return body;
   }
 
@@ -398,8 +402,8 @@ function buildUpstreamBody(cfg, messages, opts) {
     model: model,
     messages: messages,
     temperature: temperature,
-    max_tokens: cfg.maxTokens || 2048,
-    stream: true
+    max_tokens: maxTokens,
+    stream: stream
   };
 }
 

@@ -438,7 +438,11 @@ window.Views = (function () {
     if (quiz.revealed) {
       html += '<div class="explain"><b>解析</b>：' + esc(q.explain) + '</div>';
       html += '<div class="btn-row" style="margin-top:14px">';
-      html += '<button class="btn btn-primary" data-action="next-question">下一题</button>';
+      if (quiz.mode === 'ai') {
+        html += '<button class="btn btn-primary" data-action="practice-ai-gen">AI 再出一题</button>';
+      } else {
+        html += '<button class="btn btn-primary" data-action="next-question">下一题</button>';
+      }
       html += '<button class="btn btn-ghost" data-action="practice-exit">结束练习</button>';
       html += '</div>';
     } else {
@@ -464,6 +468,8 @@ window.Views = (function () {
 
   /* AI 现场出题：单题即时练习 */
   function startAiQuestion(q) {
+    if (q && q.subject) quiz.subject = q.subject;
+    if (q && q.chapter) quiz.chapter = q.chapter;
     startPractice([q], 'ai');
   }
 

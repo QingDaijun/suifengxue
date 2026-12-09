@@ -615,10 +615,94 @@ window.DATA_MAJORS = (function () {
     }
   ];
 
+  /* ---------- 新增专业课：配套练习题（每科 8 题） ---------- */
+  const EXTRA_QUESTIONS = [
+    /* ===== 大学语文 ===== */
+    { id: 'q-chn-1', subject: 'chinese', chapter: 'chn-lit', stem: '"史家之绝唱，无韵之离骚"评价的是哪部作品？', options: ['《汉书》', '《史记》', '《资治通鉴》', '《国语》'], answer: 1, explain: '鲁迅这句评价专指司马迁的《史记》，它是我国第一部纪传体通史。' },
+    { id: 'q-chn-2', subject: 'chinese', chapter: 'chn-lit', stem: '下列诗句与作者对应错误的是？', options: ['"会当凌绝顶，一览众山小"——杜甫', '"先天下之忧而忧"——范仲淹', '"问渠那得清如许"——朱熹', '"大漠孤烟直"——孟浩然'], answer: 3, explain: '"大漠孤烟直，长河落日圆"出自王维《使至塞上》，是边塞诗代表句。' },
+    { id: 'q-chn-3', subject: 'chinese', chapter: 'chn-lit', stem: '《诗经》按内容分为哪三部分？', options: ['风、雅、颂', '赋、比、兴', '经、史、子、集', '诗、词、曲'], answer: 0, explain: '《诗经》分风（各地民歌）、雅（正乐）、颂（宗庙祭祀乐歌）；赋比兴是表现手法。' },
+    { id: 'q-chn-4', subject: 'chinese', chapter: 'chn-read', stem: '"何陋之有"还原成现代汉语是？', options: ['有什么陋习', '有何陋', '哪里简陋', '有什么困难'], answer: 1, explain: '这是宾语前置句，"陋"作宾语前置，还原为"有何陋"。' },
+    { id: 'q-chn-5', subject: 'chinese', chapter: 'chn-read', stem: '"举世皆浊我独清，众人皆醉我独醒"中的"之"相当于？', options: ['代词，指鱼', '助词，无实义', '介词，到', '动词，去'], answer: 1, explain: '"之"在此处是句末语气助词，相当于"呢"，不译出。' },
+    { id: 'q-chn-6', subject: 'chinese', chapter: 'chn-read', stem: '"一鼓作气，再而衰，三而竭"中"再"的意思是？', options: ['再一次', '第二次', '重复', '再次鼓'], answer: 1, explain: '古汉语中"再"专指"第二次"，全句意思是一鼓士气最盛，二鼓就弱了。' },
+    { id: 'q-chn-7', subject: 'chinese', chapter: 'chn-write', stem: '倡议书的正文一般不包括哪一部分？', options: ['提出倡议的意义', '提出具体倡议事项', '发出号召', '标题与落款'], answer: 3, explain: '标题与落款属于格式部分，正文包含缘由、事项、号召三层。' },
+    { id: 'q-chn-8', subject: 'chinese', chapter: 'chn-write', stem: '"鲁提辖拳打镇关西"中鲁提辖的绰号是？', options: ['花和尚', '豹子头', '黑旋风', '小李广'], answer: 1, explain: '"花和尚"是鲁智深，"豹子头"才是《水浒传》中鲁达的绰号。' },
+
+    /* ===== 经济学基础 ===== */
+    { id: 'q-eco-1', subject: 'econ', chapter: 'eco-micro', stem: '在其他条件不变时，某商品价格上升，其需求量一般会？', options: ['上升', '下降', '不变', '先升后降'], answer: 1, explain: '需求定理：价格与需求量呈反方向变动，需求曲线向右下倾斜。' },
+    { id: 'q-eco-2', subject: 'econ', chapter: 'eco-micro', stem: '某商品价格下降 10%，需求量上升 20%，其需求价格弹性为？', options: ['0.5', '1', '2', '20'], answer: 2, explain: 'Ed = 需求量变动% ÷ 价格变动% = 20% ÷ 10% = 2，大于 1 属富有弹性。' },
+    { id: 'q-eco-3', subject: 'econ', chapter: 'eco-micro', stem: '当边际成本 MC 低于平均成本 AC 时，AC 的走势是？', options: ['上升', '下降', '不变', '先升后降'], answer: 1, explain: 'MC < AC 时拉低平均值，AC 下降；MC > AC 时 AC 上升，交点为最低点。' },
+    { id: 'q-eco-4', subject: 'econ', chapter: 'eco-micro', stem: '完全竞争市场上，单个企业的产量决策依据是？', options: ['总收益最大', '边际收益等于边际成本', '市场份额最大', '总成本最小'], answer: 1, explain: '完全竞争者是价格接受者，利润最大化条件是 MR = MC，此时价格等于边际成本。' },
+    { id: 'q-eco-5', subject: 'econ', chapter: 'eco-macro', stem: '用支出法核算 GDP 的公式是？', options: ['GDP = C + I + G + (X − M)', 'GDP = 总收入 − 总支出', 'GDP = 投资 + 消费', 'GDP = 工资 + 利润'], answer: 0, explain: '支出法：GDP = 消费 C + 投资 I + 政府购买 G + 净出口 (X−M)。' },
+    { id: 'q-eco-6', subject: 'econ', chapter: 'eco-macro', stem: '边际消费倾向 c = 0.75 时，投资乘数是？', options: ['4', '3', '0.33', '0.75'], answer: 0, explain: '投资乘数 = 1/(1−c) = 1/(1−0.75) = 4。' },
+    { id: 'q-eco-7', subject: 'econ', chapter: 'eco-macro', stem: '中央银行提高存款准备金率属于？', options: ['扩张性货币政策', '紧缩性货币政策', '扩张性财政政策', '紧缩性财政政策'], answer: 1, explain: '提高准备金率减少货币供应量、提高利率，属于紧缩性货币政策。' },
+    { id: 'q-eco-8', subject: 'econ', chapter: 'eco-apply', stem: '短期菲利普斯曲线反映的关系是？', options: ['通货膨胀与失业率反向变动', '通货膨胀与失业率同向变动', '经济增长与失业率同向变动', '物价与产量同向变动'], answer: 0, explain: '短期中通胀上升常伴随失业率下降，二者存在替代关系；长期该曲线垂直。' },
+
+    /* ===== 法律基础 ===== */
+    { id: 'q-law-1', subject: 'law', chapter: 'law-gen', stem: '我国宪法规定的国家根本制度是？', options: ['人民代表大会制度', '社会主义制度', '民族区域自治制度', '基层群众自治制度'], answer: 1, explain: '宪法规定：社会主义制度是中华人民共和国的根本制度；人民代表大会制度是根本政治制度。' },
+    { id: 'q-law-2', subject: 'law', chapter: 'law-gen', stem: '法律关系由哪三要素构成？', options: ['主体、内容、客体', '权利、义务、制裁', '法律规范、事实、判决', '当事人、法院、程序'], answer: 0, explain: '法律关系三要素是主体（参与方）、内容（权利义务关系）、客体（权利义务所指向的对象）。' },
+    { id: 'q-law-3', subject: 'law', chapter: 'law-gen', stem: '因重大误解订立的合同，其法律效力状态是？', options: ['有效', '无效', '可撤销', '效力待定'], answer: 2, explain: '重大误解属可撤销的民事法律行为，当事人可请求法院或仲裁机构撤销。' },
+    { id: 'q-law-4', subject: 'law', chapter: 'law-con', stem: '我国的国家权力机关是？', options: ['国务院', '全国人民代表大会及其常委会', '最高人民法院', '中国人民政治协商会议'], answer: 1, explain: '全国人大及其常委会是国家权力机关；国务院是最高国家权力机关的执行机关。' },
+    { id: 'q-law-5', subject: 'law', chapter: 'law-civil', stem: '定金与违约金并用时，约定数额超过主合同标的额百分之多少的部分无效？', options: ['10%', '15%', '20%', '30%'], answer: 2, explain: '《民法典》规定，定金数额超过主合同标的额 20% 的部分不产生定金效力。' },
+    { id: 'q-law-6', subject: 'law', chapter: 'law-civil', stem: '我国刑罚中，主刑不包括下列哪一项？', options: ['拘役', '管制', '罚金', '有期徒刑'], answer: 2, explain: '罚金属于附加刑；管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。' },
+    { id: 'q-law-7', subject: 'law', chapter: 'law-civil', stem: '甲将乙打伤，乙当场还手致甲轻伤，乙的行为属于？', options: ['故意伤害罪', '正当防卫', '紧急避险', '互殴'], answer: 1, explain: '针对正在进行的不法侵害采取制止行为且未明显超过必要限度，成立正当防卫。' },
+    { id: 'q-law-8', subject: 'law', chapter: 'law-con', stem: '对公安机关的行政处罚不服，向人民法院提起行政诉讼前通常须先？', options: ['申请行政复议', '申请听证', '提起申诉', '申请调解'], answer: 0, explain: '行政处罚类案件属于复议前置情形，须先申请行政复议，对复议决定不服再起诉。' },
+
+    /* ===== 教育学 ===== */
+    { id: 'q-edu-1', subject: 'edu', chapter: 'edu-basic', stem: '教育的三大基本要素是？', options: ['教育者、受教育者、教育影响', '知识、能力、品格', '教师、学生、教材', '学校、家庭、社会'], answer: 0, explain: '教育三要素：教育者（主体）、受教育者（对象）、教育影响（中介）。' },
+    { id: 'q-edu-2', subject: 'edu', chapter: 'edu-basic', stem: '"揠苗助长"违背了身心发展的哪条规律？', options: ['顺序性', '阶段性', '不平衡性', '个别差异性'], answer: 0, explain: '揠苗助长违反顺序性规律，教学必须循序渐进。' },
+    { id: 'q-edu-3', subject: 'edu', chapter: 'edu-basic', stem: '教学过程的基本阶段是？', options: ['备课、上课、作业布置与批改、课外辅导与学业评价', '导入、新授、巩固、小结', '读懂、悟理、实践、迁移', '预设、生成、反思、评价'], answer: 0, explain: '教学过程四阶段是备课、上课、作业、课外辅导与评价。' },
+    { id: 'q-edu-4', subject: 'edu', chapter: 'edu-moral', stem: '"晓之以理，动之以情"体现的德育原则是？', options: ['疏导原则', '导向性原则', '因材施教原则', '知行统一原则'], answer: 0, explain: '循循善诱、以理服人、以情动人，属于疏导原则的具体要求。' },
+    { id: 'q-edu-5', subject: 'edu', chapter: 'edu-moral', stem: '"长善救失"体现的德育原则是？', options: ['因材施教', '疏导原则', '教育影响的一致性', '导向性原则'], answer: 3, explain: '长善救失强调方向性，把学生的长处与缺点都纳入培养目标，属于导向性原则。' },
+    { id: 'q-edu-6', subject: 'edu', chapter: 'edu-moral', stem: '教师职业道德规范中，"关爱学生"要求教师做到？', options: ['为人师表、终身学习', '教书育人、关爱学生', '爱国守法、爱岗敬业', '严谨治学、团结协作'], answer: 1, explain: '"教书育人、关爱学生"直接体现对学生成长的负责与尊重。' },
+    { id: 'q-edu-7', subject: 'edu', chapter: 'edu-psy', stem: '学生因为解题获得表扬而更努力学习，这是？', options: ['负强化', '正强化', '惩罚', '消退'], answer: 1, explain: '给予愉快刺激以增加行为频率，是正强化；撤销厌恶刺激才是负强化。' },
+    { id: 'q-edu-8', subject: 'edu', chapter: 'edu-psy', stem: '把数学方法迁移到物理问题上属于？', options: ['水平迁移', '垂直迁移', '顺向迁移', '负迁移'], answer: 0, explain: '不同学科、同一水平层次之间的迁移是水平迁移（横向迁移）。' },
+
+    /* ===== 化学基础 ===== */
+    { id: 'q-chem-1', subject: 'chem', chapter: 'chem-base', stem: '下列物质中属于电解质的是？', options: ['蔗糖', '氯化钠溶液', '液态氯化氢', '铜'], answer: 2, explain: '液态氯化氢是化合物且能导电，属于电解质；蔗糖是非电解质，铜是单质。' },
+    { id: 'q-chem-2', subject: 'chem', chapter: 'chem-base', stem: '对于反应 N₂ + 3H₂ ⇌ 2NH₃，增大压强时平衡如何移动？', options: ['向正反应方向移动', '向逆反应方向移动', '不移动', '先正后逆'], answer: 0, explain: '正反应气体分子数由 4 减为 2，增压使平衡向气体体积减小的正反应方向移动。' },
+    { id: 'q-chem-3', subject: 'chem', chapter: 'chem-base', stem: '使用催化剂对化学平衡的影响是？', options: ['提高平衡转化率', '降低平衡转化率', '不改变平衡状态，只缩短达到平衡的时间', '使平衡正向移动'], answer: 2, explain: '催化剂同等程度加快正逆反应速率，不改变平衡常数与转化率。' },
+    { id: 'q-chem-4', subject: 'chem', chapter: 'chem-org', stem: '下列物质中，能使溴水褪色并生成白色沉淀的是？', options: ['苯', '苯酚', '甲苯', '环己烷'], answer: 1, explain: '苯酚与溴水反应生成 2,4,6-三溴苯酚白色沉淀；苯需催化剂才与液溴反应。' },
+    { id: 'q-chem-5', subject: 'chem', chapter: 'chem-org', stem: '乙醇在浓硫酸 170℃ 加热主要发生？', options: ['取代反应', '消去反应', '氧化反应', '酯化反应'], answer: 1, explain: '170℃ 时分子内脱水生成乙烯（消去）；140℃ 时分子间脱水生成乙醚（取代）。' },
+    { id: 'q-chem-6', subject: 'chem', chapter: 'chem-lab', stem: '滴定管使用前必须用待装标准液润洗，而锥形瓶应当？', options: ['用待测液润洗', '用标准液润洗', '用蒸馏水洗净且不润洗', '不需清洗'], answer: 2, explain: '锥形瓶只用蒸馏水洗净，不能润洗，否则待测液被稀释，结果偏高。' },
+    { id: 'q-chem-7', subject: 'chem', chapter: 'chem-lab', stem: '用 0.1000 mol/L NaOH 滴定 20.00 mL 盐酸，消耗 NaOH 15.00 mL，盐酸浓度为？', options: ['0.05000 mol/L', '0.07500 mol/L', '0.12500 mol/L', '0.15000 mol/L'], answer: 1, explain: 'c(HCl) = c(NaOH)×V(NaOH)/V(HCl) = 0.1000×15.00/20.00 = 0.07500 mol/L。' },
+    { id: 'q-chem-8', subject: 'chem', chapter: 'chem-base', stem: '配制一定物质的量浓度溶液时，定容操作应在？', options: ['溶液冷却至室温后进行', '趁热进行以免结晶', '任何温度均可', '边加热边定容'], answer: 0, explain: '热溶液体积偏大、冷却后液面下降导致浓度偏高，必须冷却至室温再定容。' },
+
+    /* ===== 人体解剖学 ===== */
+    { id: 'q-ana-1', subject: 'anat', chapter: 'ana-move', stem: '成人全身骨的总块数是？', options: ['206 块', '186 块', '226 块', '300 块'], answer: 0, explain: '成人有骨 206 块，其中颅骨 8、躯干骨 56、上肢骨 64、下肢骨 62。' },
+    { id: 'q-ana-2', subject: 'anat', chapter: 'ana-move', stem: '关节的基本结构不包括？', options: ['关节面', '关节囊', '关节腔', '韧带'], answer: 3, explain: '关节的基本结构是关节面、关节囊、关节腔；韧带属于辅助结构。' },
+    { id: 'q-ana-3', subject: 'anat', chapter: 'ana-move', stem: '气管分叉成左右主支气管的部位称？', options: ['甲状软骨', '环状软骨', '隆嵴', '会厌'], answer: 2, explain: '气管在第 4 胸椎下缘平面分为左右主支气管，分叉处称隆嵴。' },
+    { id: 'q-ana-4', subject: 'anat', chapter: 'ana-vessel', stem: '体循环的起点和终点分别是？', options: ['右心室、右心房', '左心室、右心房', '左心房、右心室', '右心房、左心室'], answer: 1, explain: '体循环起于左心室、经主动脉回到右心房；肺循环起于右心室、终于左心房。' },
+    { id: 'q-ana-5', subject: 'anat', chapter: 'ana-vessel', stem: '主动脉弓的三大分支是？', options: ['头臂干、左颈总动脉、左锁骨下动脉', '颈总动脉、椎动脉、锁骨下动脉', '头臂干、主动脉窦、冠状动脉', '无名动脉、升主动脉、主动脉弓'], answer: 0, explain: '主动脉弓向上依次发出头臂干、左颈总动脉、左锁骨下动脉。' },
+    { id: 'q-ana-6', subject: 'anat', chapter: 'ana-nerve', stem: '反射弧的五个环节是？', options: ['感受器、传入神经、神经中枢、传出神经、效应器', '感受器、神经中枢、效应器', '传入神经、突触、传出神经', '刺激、反应、传导'], answer: 0, explain: '反射弧五环节缺一不可，膝反射为单突触反射。' },
+    { id: 'q-ana-7', subject: 'anat', chapter: 'ana-nerve', stem: '人体共有多少对脑神经？', options: ['10 对', '12 对', '14 对', '31 对'], answer: 1, explain: '脑神经 12 对，脊神经 31 对；31 对是脊神经对数，不要混淆。' },
+    { id: 'q-ana-8', subject: 'anat', chapter: 'ana-nerve', stem: '维生素 A 缺乏导致的"夜盲症"主要影响？', options: ['视锥细胞', '视杆细胞', '耳蜗毛细胞', '睫状肌'], answer: 1, explain: '视杆细胞感光物质视紫红质合成需维生素 A，缺乏则暗适应能力下降，出现夜盲。' },
+
+    /* ===== 管理学原理 ===== */
+    { id: 'q-mgmt-1', subject: 'mgmt', chapter: 'mgmt-basic', stem: '管理的基本职能不包括？', options: ['计划', '组织', '领导', '营销'], answer: 3, explain: '管理四大职能为计划、组织、领导、控制。' },
+    { id: 'q-mgmt-2', subject: 'mgmt', chapter: 'mgmt-basic', stem: '"需求层次理论"的提出者是？', options: ['马斯洛', '赫兹伯格', '弗鲁姆', '亚当斯'], answer: 0, explain: '马斯洛提出生理、安全、归属与爱、尊重、自我实现五层次；赫兹伯格提出双因素理论。' },
+    { id: 'q-mgmt-3', subject: 'mgmt', chapter: 'mgmt-func', stem: '"沉没成本"在决策中应当？', options: ['计入成本并影响决策', '完全忽略，不影响决策', '作为收益计算', '按比例分摊'], answer: 1, explain: '沉没成本已经发生且不可收回，与未来决策无关，应忽略。' },
+    { id: 'q-mgmt-4', subject: 'mgmt', chapter: 'mgmt-func', stem: '目标管理（MBO）的核心是？', options: ['上级单方面下达指标', '上下级共同商定目标并按目标考核', '按工时计算报酬', '按资历晋升'], answer: 1, explain: 'MBO 强调上下级共同商定可量化目标，再以目标达成情况作为考核依据。' },
+    { id: 'q-mgmt-5', subject: 'mgmt', chapter: 'mgmt-lead', stem: '期望理论中的三个要素是？', options: ['效价、期望值、工具性', '需要、动机、行为', '投入、产出、反馈', '目标、路径、手段'], answer: 0, explain: '弗鲁姆期望理论：激励强度 = 效价 × 期望值 × 工具性。' },
+    { id: 'q-mgmt-6', subject: 'mgmt', chapter: 'mgmt-lead', stem: '组织扁平化后通常会出现？', options: ['管理层次增多', '管理幅度扩大', '信息传递更慢', '决策更集中于高层'], answer: 1, explain: '扁平化减少管理层级、扩大管理幅度，加快信息传递并下放决策权。' },
+    { id: 'q-mgmt-7', subject: 'mgmt', chapter: 'mgmt-lead', stem: '"边生产边检测、发现偏差立即纠正"属于哪种控制？', options: ['前馈控制', '同期控制', '反馈控制', '战略控制'], answer: 1, explain: '在作业进行中实时纠偏是同期控制；作业结束后分析纠偏才是反馈控制。' },
+    { id: 'q-mgmt-8', subject: 'mgmt', chapter: 'mgmt-lead', stem: 'BCG 矩阵的两个维度是？', options: ['市场增长率与相对市场份额', '成本与利润', '规模与范围', '风险与收益'], answer: 0, explain: 'BCG 矩阵按市场增长率（高/低）与相对市场份额（高/低）分为明星、金牛、问题、瘦狗四类。' },
+
+    /* ===== 艺术概论 ===== */
+    { id: 'q-art-1', subject: 'art', chapter: 'art-theory', stem: '把艺术看作"对自然的模仿"的学说称为？', options: ['模仿说', '游戏说', '表现说', '巫术说'], answer: 0, explain: '模仿说源于古希腊，是最古老的艺术本质学说。' },
+    { id: 'q-art-2', subject: 'art', chapter: 'art-theory', stem: '下列哪种说法属于"游戏说"？', options: ['康德、席勒、斯宾塞', '克罗齐', '弗雷泽', '马克思主义文艺理论'], answer: 0, explain: '康德首倡、席勒与斯宾塞发展；克罗齐主张表现说，弗雷泽主张巫术说。' },
+    { id: 'q-art-3', subject: 'art', chapter: 'art-theory', stem: '艺术作品的最基础层次是？', options: ['艺术语言', '艺术形象', '意象世界', '意境'], answer: 0, explain: '作品层次由低到高为艺术语言 → 艺术形象 → 意象世界 → 意境。' },
+    { id: 'q-art-4', subject: 'art', chapter: 'art-theory', stem: '"一千个读者就有一千个哈姆雷特"体现的是？', options: ['艺术接受中的再创造', '艺术创作的主观性', '艺术传播的偶然性', '艺术批评的标准'], answer: 0, explain: '接受美学的核心命题，说明读者参与作品的再创造。' },
+    { id: 'q-art-5', subject: 'art', chapter: 'art-history', stem: '"吴带当风"形容的是哪位画家的风格？', options: ['阎立本', '吴道子', '顾恺之', '张旭'], answer: 1, explain: '吴道子所画人物衣带飘举，称为"吴带当风"；曹仲达衣纹贴身称"曹衣出水"。' },
+    { id: 'q-art-6', subject: 'art', chapter: 'art-history', stem: '我国绘画史上提出"外师造化，中得心源"的是？', options: ['谢赫', '张璪', '郭熙', '石涛'], answer: 1, explain: '张璪强调外师造化、中得心源；谢赫提出"六法"；郭熙提出"三远"。' },
+    { id: 'q-art-7', subject: 'art', chapter: 'art-appre', stem: '美术鉴赏中，"计白当黑"指的是？', options: ['黑白对比的技法', '以空白处体现内容的空间美学', '画面用墨的多少', '素描的底色'], answer: 1, explain: '"计白当黑"讲书法与绘画中空白与着墨同等重要，是空间美学命题。' },
+    { id: 'q-art-8', subject: 'art', chapter: 'art-appre', stem: '下列哪一门类属于"时间艺术"？', options: ['绘画', '音乐', '雕塑', '建筑'], answer: 1, explain: '音乐靠时间展开，属时间艺术；绘画、雕塑、建筑属空间艺术。' }
+  ];
+
   /* ---------- 合并进 DATA ---------- */
   EXTRA_SUBJECTS.forEach(function (s) { D.SUBJECTS.push(s); });
   Object.keys(EXTRA_CHAPTERS).forEach(function (k) { D.CHAPTERS[k] = EXTRA_CHAPTERS[k]; });
   EXTRA_NOTES.forEach(function (n) { D.NOTES.push(n); });
+  EXTRA_QUESTIONS.forEach(function (q) { D.QUESTIONS.push(q); });
 
   function majorOf(id) {
     return MAJORS.find(function (m) { return m.id === id; }) || MAJORS[0];
